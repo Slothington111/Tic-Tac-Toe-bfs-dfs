@@ -45,8 +45,8 @@ function bfs(startboard) {
     if (visited.has(key)) continue;
 
     visited.add(key);
-    console.log("bfs");
-    printBoard(board);
+    //console.log("bfs");
+    //printBoard(board);
 
     // comeback here
     if (isGameOver(board)) continue;
@@ -58,6 +58,7 @@ function bfs(startboard) {
 
     queue.push(...getNextState(board, player));
   }
+  return visited.size;
 }
 
 function dfs(startboard) {
@@ -73,8 +74,8 @@ function dfs(startboard) {
     if (visited.has(key)) continue;
 
     visited.add(key);
-    console.log("DFS");
-    printBoard(board);
+    //console.log("DFS");
+    //printBoard(board);
 
     if (isGameOver(board)) continue;
 
@@ -85,6 +86,7 @@ function dfs(startboard) {
 
     stack.push(...getNextState(board, player));
   }
+  return visited.size;
 }
 
 // x or O goes next.
@@ -129,12 +131,10 @@ function printBoard(board) {
   console.log("---------");
 }
 
-// running code
-// console.log("==== BFS ====");
-// bfs(board);
+console.log("BFS visited:", bfs(board));
+console.log("DFS visited:", dfs(board));
 
-// BFS
+let emptyBoard = Array(9).fill(null);
 
-console.log("==== DFS ====");
-// DFS
-dfs(board);
+console.log("Empty board BFS:", bfs(emptyBoard));
+console.log("Empty board DFS:", dfs(emptyBoard));

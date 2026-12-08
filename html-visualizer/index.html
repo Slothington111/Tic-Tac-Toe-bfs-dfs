@@ -7,6 +7,7 @@
     <title>Document</title>
   </head>
   <body>
+    <p id="status">Press Start to play</p>
     <table class="board">
       <tr>
         <td class="00"></td>
@@ -25,7 +26,16 @@
       </tr>
     </table>
     <button class="strbtn">start</button>
-    <button>Restart</button>
+    <button class="restart">Restart</button>
+    <button id="bfsBtn">Run BFS</button>
+    <button id="dfsBtn">Run DFS</button>
+    <p id="searchResult"></p>
+    <script type="module" src="index.js"></script>
+    <h2>Scoreboard</h2>
+    <p>X Wins: <span id="xScore">0</span></p>
+    <p>O Wins: <span id="oScore">0</span></p>
+    <p>Draws: <span id="drawScore">0</span></p>
+    <button id="resetScores">Reset Scores</button>
     <script type="module" src="index.js"></script>
   </body>
-</html>
+  </html>
